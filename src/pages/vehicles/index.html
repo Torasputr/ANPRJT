@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ANPR App - Kendaraan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+    <script src="../../../public/styles/bootstrap.bundle.min.js"></script>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Konten -->
+    <div
+      class="container py-5 d-flex justify-content-center align-items-center"
+    >
+      <div class="card-wrapper-settings w-100">
+        <div class="title">Daftar Kendaraan</div>
+        <div class="subtitle">Semua kendaraan yang terdaftar</div>
+
+        <div class="table-responsive mt-4">
+          <table class="table table-bordered table-striped table-sm">
+            <thead class="table-light">
+              <tr>
+                <th>No</th>
+                <th>Plat</th>
+                <th>Perusahaan</th>
+                <th>Supir</th>
+                <th>Barang</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="vehicleTableBody">
+              <!-- Isi dari JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Universal -->
+    <div
+      class="modal fade"
+      id="customModal"
+      tabindex="-1"
+      aria-labelledby="customModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="customModalLabel">Modal</h5>
+          </div>
+          <div class="modal-body" id="customModalMessage">
+            Pesan dari sistem
+          </div>
+          <div class="modal-footer">
+            <button
+              id="customModalOkBtn"
+              type="button"
+              class="btn btn-warning"
+              data-bs-dismiss="modal"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./index.js"></script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body>
+</html>

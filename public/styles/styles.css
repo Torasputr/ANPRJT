@@ -1,0 +1,138 @@
+/* === SIDEBAR LAYOUT === */
+body {
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  min-width: 250px;
+  max-width: 250px;
+  min-height: 100vh;
+  height: 100%;
+  background-color: #2f308b;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.sidebar.collapsed {
+  min-width: 80px;
+  max-width: 80px;
+}
+
+.sidebar .nav-link {
+  color: #fff;
+  white-space: nowrap;
+}
+
+.sidebar.collapsed .nav-link span {
+  display: none;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #495057;
+}
+
+.sidebar-toggler {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+}
+
+/* Content Area */
+.content {
+  flex-grow: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Membatasi lebar konten tabel agar tidak overflow */
+.table td,
+.table th {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 150px;
+}
+
+/* Agar responsif dalam card */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Agar card center dan nggak mepet */
+.card {
+  border-radius: 16px;
+  background: #ffffff;
+  margin: 0 auto;
+}
+
+/* SETTINGS PAGE CUSTOMIZATION */
+.card-wrapper-settings {
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 800px;
+}
+
+.card-wrapper-settings label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+  color: #333;
+}
+
+.form-select {
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+#previewCam1,
+#previewCam2 {
+  border: 2px dashed #ccc;
+  transition: all 0.3s ease;
+}
+
+#previewCam1:hover,
+#previewCam2:hover {
+  border-color: #2f308b;
+  transform: scale(1.01);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2f308b;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #777;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.btn-gradient {
+  border: none;
+  color: white !important;
+  font-weight: 600;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 50px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #2f308b, #4b4cd3);
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #1e1f66, #3a3bbe);
+  transform: scale(1.05);
+}

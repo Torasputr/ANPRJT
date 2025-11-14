@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANPR App - Company Config</title>
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+  </head>
+  <body
+    class="d-flex justify-content-center align-items-center vh-100 bg-light"
+  >
+    <div id="sidebar-container"></div>
+    <div class="container py-5">
+      <div class="card mx-auto shadow" style="max-width: 600px">
+        <div class="card-body">
+          <h4 class="text-center fw-bold mb-4">Konfigurasi Perusahaan</h4>
+          <form id="companyForm">
+            <div class="mb-3">
+              <label class="form-label">Nama Perusahaan</label>
+              <input
+                type="text"
+                class="form-control"
+                id="companyName"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Alamat Baris 1</label>
+              <input type="text" class="form-control" id="address1" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Alamat Baris 2</label>
+              <input type="text" class="form-control" id="address2" />
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Alamat Baris 3</label>
+              <input type="text" class="form-control" id="address3" />
+            </div>
+            <button type="submit" class="btn btn-gradient w-100">
+              Simpan Konfigurasi
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./index.js"></script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body>
+</html>

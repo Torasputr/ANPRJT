@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tiket Timbangan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../../public/styles/bootstrap.min.css" />
+    <style>
+      @page {
+        size: 160mm 240mm;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 160mm;
+        height: 240mm;
+        margin: 0;
+        padding: 0;
+        font-size: 12pt;
+        font-family: Arial, sans-serif;
+      }
+      @media print {
+        body {
+          zoom: 100%;
+          transform: scale(1);
+        }
+      }
+
+      .fs-7 {
+        font-size: 10px;
+      }
+    </style>
+  </head>
+  <body class="d-flex justify-content-center p-5">
+    <!-- Header -->
+    <div>
+      <div class="mb-2">
+        <h6 id="companyName" class="fw-bold mb-0"></h6>
+        <h6 id="companyAddress" class="fw-light fs-7 mt-2"></h6>
+      </div>
+      <div class="d-flex align-items-center justify-content-between">
+        <div style="width: 30%"></div>
+        <div class="text-center flex-grow-1">
+          <h4 class="fw-bold">TIKET TIMBANGAN</h4>
+        </div>
+        <div class="text-end" style="width: 30%">
+          <h6 class="fw-normal">
+            No. Timbang: <span id="ticket-number"></span>
+          </h6>
+        </div>
+      </div>
+      <div class="border-top">
+        <table
+          class="table table-borderless table-sm w-100 mt-2"
+          style="font-size: 12px; margin-bottom: 0"
+        >
+          <tbody>
+            <tr>
+              <td class="text-nowrap" style="width: 14.6%">Nomor Polisi</td>
+              <td style="width: 1%">:</td>
+              <td><strong id="plate"></strong></td>
+            </tr>
+            <tr>
+              <td class="text-nowrap">Perusahaan</td>
+              <td>:</td>
+              <td><strong id="company"></strong></td>
+            </tr>
+            <tr>
+              <td class="text-nowrap">Nama Barang</td>
+              <td>:</td>
+              <td><strong id="goods"></strong></td>
+            </tr>
+            <tr>
+              <td class="text-nowrap">Supir</td>
+              <td>:</td>
+              <td><strong id="driver"></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Weighing Start -->
+      <div class="border-top mt-2">
+        <div class="row mt-3">
+          <div class="col-6">
+            <table
+              class="table table-borderless table-sm w-100"
+              style="font-size: 12px"
+            >
+              <tbody>
+                <tr>
+                  <td class="text-nowrap" style="width: 30%">Timbang 1</td>
+                  <td style="width: 1%">:</td>
+                  <td><strong id="weight1"></strong></td>
+                </tr>
+                <tr>
+                  <td class="text-nowrap">Timbang 2</td>
+                  <td>:</td>
+                  <td><strong id="weight2"></strong></td>
+                </tr>
+                <tr>
+                  <td class="text-nowrap">Netto</td>
+                  <td>:</td>
+                  <td><strong id="netto"></strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="col-6">
+            <table
+              class="table table-borderless table-sm w-100"
+              style="font-size: 12px"
+            >
+              <tbody>
+                <tr>
+                  <td class="text-nowrap" style="width: 30%">
+                    Waktu Timbang 1
+                  </td>
+                  <td style="width: 1%">:</td>
+                  <td><strong id="timestamp"></strong></td>
+                </tr>
+                <tr>
+                  <td class="text-nowrap">Waktu Timbang 2</td>
+                  <td>:</td>
+                  <td><strong id="time2"></strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Start -->
+      <div class="border-top">
+        <div class="mt-3 d-flex justify-content-around">
+          <div>
+            <h6 class="text-center">Admin</h6>
+            <h6 class="mt-5 text-center" id="adminName">(Admin)</h6>
+          </div>
+          <div>
+            <h6 class="text-center">Supir</h6>
+            <h6 class="mt-5 text-center" id="driverName">(Supir)</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Fungsi untuk mengisi data di tiket setelah diterima dari main process
+      electronAPI.setTiketData((event, vehicleInfo) => {
+        console.log("Data tiket diterima:", vehicleInfo);
+
+        // Isi elemen HTML dengan data yang diterima
+        document.getElementById("plate").innerText = vehicleInfo.plate || "-";
+        document.getElementById("company").innerText =
+          vehicleInfo.company || "-";
+        document.getElementById("driver").innerText = vehicleInfo.driver || "-";
+        document.getElementById("goods").innerText = vehicleInfo.goods || "-";
+        document.getElementById("weight1").innerText =
+          vehicleInfo.weight1 || "-";
+        document.getElementById("timestamp").innerText =
+          vehicleInfo.timestamp || "-";
+      });
+    </script>
+  </body>
+</html>

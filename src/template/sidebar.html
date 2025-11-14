@@ -1,0 +1,80 @@
+<div
+  class="sidebar d-flex flex-column justify-content-between p-3 min-vh-100"
+  id="sidebar"
+  style="background-color: #2c2eaa"
+>
+  <!-- SECTION 1: Menu Navigasi -->
+  <div>
+    <ul class="nav nav-pills flex-column">
+      <li class="nav-item">
+        <a href="../detect/index.html" class="nav-link"
+          >📸 <span>Detect</span></a
+        >
+      </li>
+      <li class="nav-item" id="navRegister">
+        <a href="../register/index.html" class="nav-link"
+          >📝 <span>Register Kendaraan</span></a
+        >
+      </li>
+      <li class="nav-item">
+        <a href="../history/index.html" class="nav-link"
+          >📜 <span>History</span></a
+        >
+      </li>
+      <li class="nav-item">
+        <a href="../vehicles/index.html" class="nav-link"
+          >🚚 <span>Vehicles</span></a
+        >
+      </li>
+      <li class="nav-item" id="navCompanyConfig">
+        <a href="../companyconfig/index.html" class="nav-link"
+          >🏢 <span>Profil Perusahaan</span></a
+        >
+      </li>
+      <li class="nav-item" id="navSettings">
+        <a href="../settings/index.html" class="nav-link"
+          >⚙️ <span>Settings</span></a
+        >
+      </li>
+      <li class="nav-item mt-2">
+        <a href="../login/index.html" class="nav-link" id="loginBtn"
+          >🔐 <span>Login</span></a
+        >
+      </li>
+    </ul>
+  </div>
+
+  <div class="text-center my-3 px-3">
+    <div
+      style="
+        background-color: white;
+        padding: 8px;
+        border-radius: 12px;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+        display: inline-block;
+      "
+    >
+      <img
+        src="../../../public/LogoITS2021.webp"
+        alt="Logo ITS"
+        class="img-fluid"
+        style="max-height: 160px"
+      />
+    </div>
+  </div>
+
+  <div class="text-white">
+    <div id="userInfo" class="mb-2"></div>
+    <button id="logoutBtn" class="btn btn-sm btn-light w-100 mb-2">
+      Logout
+    </button>
+    <div id="superadminArea"></div>
+    <button id="register-user" class="btn btn-sm btn-primary w-100 mt-2 mb-2">
+      Register User
+    </button>
+
+    <button id="closeAppBtn" class="btn btn-sm btn-danger w-100 mt-2">
+      ❌ Close App
+    </button>
+  </div>
+</div>

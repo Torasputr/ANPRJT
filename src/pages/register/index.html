@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANPR App - Register</title>
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+    <link rel="stylesheet" href="../../../public/styles/choices.min.css" />
+    <style>
+      .main-content-wrapper {
+        display: flex;
+        flex-grow: 1;
+        min-height: 100vh;
+      }
+
+      .content-area {
+        flex-grow: 1;
+        padding: 2rem;
+      }
+
+      .card {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 768px) {
+        .content-area {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="d-flex justify-content-center align-items-center vh-100 bg-light"
+  >
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content Layout -->
+    <div class="main-content-wrapper">
+      <div class="content-area">
+        <h2 class="text-center fw-bold mb-4">Form Registrasi Kendaraan</h2>
+
+        <div class="card shadow">
+          <div class="card-body">
+            <form id="registerForm">
+              <div class="mb-3">
+                <label class="form-label">Plat Nomor</label>
+                <input
+                  type="text"
+                  id="plateInput"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Nomor Lambung</label>
+                <input
+                  type="text"
+                  id="lambungInput"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Asal Perusahaan</label>
+                <select id="companySelect" class="form-select">
+                  <option value="">-- Pilih Perusahaan --</option>
+                  <option value="__other__">+ Tambah Perusahaan Baru</option>
+                </select>
+                <input
+                  type="text"
+                  id="companyInput"
+                  class="form-control mt-2 d-none"
+                  placeholder="Masukkan nama perusahaan baru"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Nama Supir</label>
+                <input
+                  type="text"
+                  id="driverInput"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Barang</label>
+                <select id="goodsSelect" class="form-select">
+                  <option value="">-- Pilih Barang --</option>
+                  <option value="__other__">+ Tambah Barang Baru</option>
+                </select>
+                <div id="goodsExtraInputs" class="d-none">
+                  <input
+                    type="text"
+                    id="goodsInput"
+                    class="form-control my-2"
+                    placeholder="Nama Barang"
+                  />
+                  <input
+                    type="text"
+                    id="goodsSerialInput"
+                    class="form-control my-2"
+                    placeholder="Item Code"
+                  />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 mt-3">
+                Simpan Kendaraan
+              </button>
+            </form>
+            <div class="card shadow mt-5">
+              <div class="card-body">
+                <h5 class="card-title">Import Kendaraan dari File Excel</h5>
+                <form id="uploadExcelForm" novalidate>
+                  <div class="mb-3">
+                    <input
+                      type="file"
+                      id="excelFileInput"
+                      class="form-control"
+                      accept=".xlsx"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-success w-100">
+                    Upload & Import
+                  </button>
+                </form>
+                <div id="uploadResult" class="mt-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./index.js"></script>
+    <script src="../../../public/styles/choices.min.js"></script>
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      }
+    </script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body>
+</html>

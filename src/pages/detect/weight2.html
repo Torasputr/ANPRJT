@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANPR App - Weight 2</title>
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div class="container p-5">
+      <h2 class="fw-bold mb-4 text-center">Input Berat Kedua</h2>
+
+      <div
+        class="row justify-content-center align-items-center"
+        style="min-height: 70vh"
+      >
+        <!-- KIRI: Informasi Kendaraan -->
+        <div class="col-md-6">
+          <div class="card shadow">
+            <div class="card-body">
+              <h5 class="fw-bold mb-3">Informasi Kendaraan</h5>
+              <div class="mb-2">
+                <strong>Plat Nomor:</strong> <span id="infoPlate">-</span>
+              </div>
+              <div class="mb-2">
+                <strong>Perusahaan:</strong> <span id="infoCompany">-</span>
+              </div>
+              <div class="mb-2">
+                <strong>Barang:</strong> <span id="infoGoods">-</span>
+              </div>
+              <div class="mb-2">
+                <strong>Supir:</strong> <span id="infoDriver">-</span>
+              </div>
+              <div class="mb-2">
+                <strong>Lambung:</strong> <span id="infoLambung">-</span>
+              </div>
+              <div class="mb-2">
+                <strong>Beban Timbang 1:</strong>
+                <span id="infoWeight1">-</span>
+              </div>
+              <div class="mb-2">
+                <strong>Waktu Timbang 1:</strong>
+                <span id="infoTimestamp1">-</span>
+              </div>
+              <div class="mb-2">
+                <strong>Waktu Timbang 2:</strong>
+                <span id="infoTimestamp2">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANAN: Berat -->
+        <div class="col-md-6 d-flex align-items-center">
+          <div class="w-100">
+            <div class="card shadow text-center">
+              <div class="card-body">
+                <h5 class="fw-bold mb-3">Berat Timbangan Kedua</h5>
+                <div
+                  id="weightDisplay"
+                  class="display-3 fw-bold text-primary border rounded p-4 bg-light"
+                >
+                  0 kg
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <script src="weight2.js"></script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body> 
+</html>

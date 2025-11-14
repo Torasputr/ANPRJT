@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tiket Timbangan</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        max-width: 100mm;
+        margin: 0 auto;
+        padding: 5px;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #000;
+        margin: 5px 0;
+      }
+      .section {
+        margin-bottom: 5px;
+      }
+      .flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .signatures {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 15px;
+      }
+      .signatures div {
+        flex: 1;
+        text-align: center;
+        font-size: 10px;
+      }
+      .bold {
+        font-weight: bold;
+      }
+      .small {
+        font-size: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="section">
+      <div class="flex">
+        <div>
+          <div id="companyName" class="bold">[Nama Company]</div>
+          <div id="companyAddress">[Alamat Company]</div>
+        </div>
+        <div style="text-align: center; flex: 1">
+          <div class="bold" style="font-size: 12px">TIKET TIMBANGAN</div>
+        </div>
+        <div style="text-align: right">
+          <div class="small">No. Timbang:</div>
+          <div id="ticketNumber">[Nomor Timbang]</div>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- VEHICLE INFO -->
+    <div class="section">
+      Nomor Polisi : <span id="plate">[Plat Nomor]</span><br />
+      Perusahaan : <span id="customerCompany">[Nama Customer]</span><br />
+      Nama Barang : <span id="goods">[ID Barang - Nama Barang]</span><br />
+      Supir : <span id="driver">[Nama Supir]</span>
+    </div>
+
+    <hr />
+
+    <!-- WEIGHING -->
+    <div class="section">
+      <div class="flex">
+        <div>
+          Timbang 1 : <span id="weight1">[Berat 1]</span> kg<br />
+          Timbang 2 : <span id="weight2">[Berat 2]</span> kg<br />
+          Netto : <span id="netto">[Netto]</span> kg
+        </div>
+        <div style="text-align: right">
+          Waktu Timbang 1:<br /><span id="time1">[Waktu1]</span><br /><br />
+          Waktu Timbang 2:<br /><span id="time2">[Waktu2]</span>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- SIGNATURES -->
+    <div class="signatures">
+      <div>
+        Admin<br /><br /><span id="adminName" style="text-decoration: underline"
+          >(Nama Admin)</span
+        >
+      </div>
+      <div class="bold">SORTASI</div>
+      <div>
+        Supir<br /><br /><span
+          id="driverName"
+          style="text-decoration: underline"
+          >(Nama Supir)</span
+        >
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+      (async () => {
+        const tiket = JSON.parse(localStorage.getItem("tiketData")) || {};
+        // if (!tiket.plate) {
+        //   document.body.innerHTML =
+        //     "<h3 style='text-align:center'>❌ Data tiket tidak ditemukan</h3>";
+        //   return;
+        // }
+
+        console.log("✅ tiketData:", tiket);
+
+        // ✅ Ambil company profile
+        let company = {
+          name: "-",
+          address_line1: "-",
+          address_line2: "",
+          address_line3: "",
+        };
+        try {
+          const res = await fetch("http://127.0.0.1:8000/company-profile");
+          company = await res.json();
+        } catch (e) {
+          console.warn("❗ Gagal ambil company profile:", e);
+        }
+
+        // ✅ Get current user
+        const user = JSON.parse(localStorage.getItem("currentUser")) || {};
+
+        // ✅ Inject ke DOM
+        document.getElementById("companyName").innerText = company.name || "-";
+        document.getElementById("companyAddress").innerText =
+          [company.address_line1, company.address_line2, company.address_line3]
+            .filter(Boolean)
+            .join(", ") || "-";
+
+        document.getElementById("ticketNumber").innerText =
+          tiket.ticketNumber ?? "-";
+        document.getElementById("plate").innerText = tiket.plate ?? "-";
+        document.getElementById("customerCompany").innerText =
+          tiket.company ?? "-";
+        document.getElementById("goods").innerText = tiket.goods ?? "-";
+        document.getElementById("driver").innerText = tiket.driver ?? "-";
+        document.getElementById("weight1").innerText = tiket.weight1 ?? "-";
+        document.getElementById("weight2").innerText = tiket.weight2 ?? "-";
+        document.getElementById("netto").innerText = tiket.netto ?? "-";
+        document.getElementById("time1").innerText = tiket.weight1_time ?? "-";
+        document.getElementById("time2").innerText =
+          tiket.weight2_time ?? tiket.date ?? "-";
+        document.getElementById("adminName").innerText =
+          tiket.admin ?? user.username ?? "(Admin)";
+        document.getElementById("driverName").innerText =
+          tiket.driver ?? "(Supir)";
+
+        // // ✅ Delay render + print
+        // await new Promise((resolve) => setTimeout(resolve, 300));
+        // console.log("✅ Semua data inject, print now!");
+        // window.print();
+        // setTimeout(() => window.close(), 500);
+      })();
+    </script>
+  </body>
+</html>

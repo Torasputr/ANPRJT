@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register User - ANPR App</title>
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+  </head>
+  <div id="sidebar-container"></div>
+  <body
+    class="d-flex justify-content-center align-items-center vh-100 bg-light"
+  >
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px">
+      <h4 class="mb-4 text-center fw-bold">Daftar User Baru</h4>
+      <form id="registerUserForm">
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" id="username" required />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" required />
+        </div>
+        <div class="mb-3">
+          <label for="role" class="form-label">Role</label>
+          <select class="form-select" id="role" required>
+            <option value="">-- Pilih Role --</option>
+            <option value="admin">Admin</option>
+            <option value="superadmin">Super Admin</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">
+          Register User
+        </button>
+        <a href="../login/index.html" class="d-block mt-3 text-center small"
+          >Kembali ke Login</a
+        >
+      </form>
+    </div>
+    <!-- Modal Universal -->
+    <div
+      class="modal fade"
+      id="customModal"
+      tabindex="-1"
+      aria-labelledby="customModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="customModalLabel">Modal</h5>
+          </div>
+          <div class="modal-body" id="customModalMessage">
+            Pesan dari sistem
+          </div>
+          <div class="modal-footer">
+            <button
+              id="customModalOkBtn"
+              type="button"
+              class="btn"
+              data-bs-dismiss="modal"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jangan lupa JS Bootstrap -->
+    <script src="../../../public/styles/bootstrap.bundle.min.js"></script>
+
+    <script src="./register.js"></script>
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      }
+    </script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body>
+</html>

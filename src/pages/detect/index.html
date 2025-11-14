@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ANPR App - Detect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+    <script src="../../../public/styles/bootstrap.bundle.min.js"></script>
+  </head>
+  <body class="">
+    <!-- Modal Peringatan Login -->
+    <div
+      class="modal fade"
+      id="loginModal"
+      tabindex="-1"
+      aria-labelledby="loginModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-warning">
+            <h5 class="modal-title" id="loginModalLabel">Peringatan</h5>
+          </div>
+          <div class="modal-body">Anda harus login terlebih dahulu.</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning" id="modalOkBtn">
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <div class="container py-4">
+        <div class="row">
+          <!-- KIRI: Kamera -->
+          <div class="col-md-6 d-flex flex-column align-items-center">
+            <h5 class="fw-bold mb-3">Live Kamera</h5>
+            <div class="border border-dark rounded bg-primary p-2 w-100">
+              <img
+                id="cameraFeed1"
+                class="img-fluid rounded w-100 mb-3"
+                style="max-height: 360px; object-fit: contain"
+                alt="Live Kamera 1"
+              />
+              <img
+                id="cameraFeed2"
+                class="img-fluid rounded w-100"
+                style="max-height: 360px; object-fit: contain"
+                alt="Live Kamera 2"
+              />
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-3 text-center">Riwayat Penimbangan</h5>
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped table-sm">
+                <thead class="table-light">
+                  <tr>
+                    <th>No</th>
+                    <th>Plat</th>
+                    <th>Perusahaan</th>
+                    <th>Status</th>
+                    <th>Netto</th>
+                    <th>Berat 1</th>
+                    <th>Waktu 1</th>
+                    <th>Berat 2</th>
+                    <th>Waktu 2</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Berat Timbangan -->
+            <div class="mt-4 text-center">
+              <h6 class="mb-2">Berat Timbangan Saat Ini</h6>
+              <div
+                id="weightDisplay"
+                class="bg-light border rounded text-primary fw-bold display-5 p-3"
+              >
+                0 kg
+              </div>
+            </div>
+            <!-- Hasil Plat Final -->
+            <div class="row mt-5">
+              <div class="col text-center">
+                <h4 class="fw-bold mb-2">Hasil Plat Final</h4>
+                <div id="finalPlate" class="display-3 fw-bold text-primary">
+                  -
+                </div>
+              </div>
+            </div>
+            <!-- Manul Input -->
+            <div class="row mt-3">
+              <div class="col text-center">
+                <button
+                  class="btn btn-outline-secondary"
+                  onclick="showManualPlateInput()"
+                >
+                  Masukkan Plat Manual
+                </button>
+                <div id="manualPlateForm" class="mt-3 d-none">
+                  <input
+                    type="text"
+                    id="manualPlateInput"
+                    class="form-control text-center mb-2"
+                    placeholder="Contoh: B 1234 XYZ"
+                  />
+                  <button class="btn btn-success" onclick="submitManualPlate()">
+                    Simpan Plat
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      }
+    </script>
+    <script src="./index.js"></script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body>
+</html>

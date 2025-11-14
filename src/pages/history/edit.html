@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANPR - Edit Riwayat Penimbangan</title>
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+  </head>
+  <body>
+    <div id="sidebar-container"></div>
+    <div class="container mt-5">
+      <h3 class="text-center fw-bold mb-4">Edit Riwayat Penimbangan</h3>
+      <div class="card shadow-sm p-4 mx-auto" style="max-width: 500px">
+        <form id="editForm">
+          <div class="mb-3">
+            <label for="plate" class="form-label">Plat Nomor</label>
+            <input
+              type="text"
+              id="plate"
+              class="form-control bg-light"
+              readonly
+            />
+          </div>
+          <div class="mb-3">
+            <label for="company" class="form-label">Nama Perusahaan</label>
+            <input
+              type="text"
+              id="company"
+              class="form-control bg-light"
+              readonly
+            />
+          </div>
+          <div class="mb-3">
+            <label for="driver" class="form-label">Nama Supir</label>
+            <input type="text" id="driver" class="form-control" required />
+          </div>
+
+          <!-- Barang Dropdown -->
+          <div class="mb-3">
+            <label for="goodsSelect" class="form-label">Pilih Barang</label>
+            <select id="goodsSelect" class="form-select">
+              <option value="">-- Pilih Barang --</option>
+            </select>
+          </div>
+
+          <!-- Input manual barang baru -->
+          <div id="newGoodsInput" style="display: none">
+            <div class="mb-3">
+              <label for="newGoodsName" class="form-label"
+                >Nama Barang Baru</label
+              >
+              <input type="text" id="newGoodsName" class="form-control" />
+            </div>
+            <div class="mb-3">
+              <label for="newGoodsSerial" class="form-label"
+                >Serial Barang Baru</label
+              >
+              <input type="text" id="newGoodsSerial" class="form-control" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="weight1" class="form-label">Berat 1 (kg)</label>
+            <input
+              type="text"
+              id="weight1"
+              class="form-control bg-light"
+              readonly
+            />
+          </div>
+          <div class="mb-3">
+            <label for="weight2" class="form-label">Berat 2 (kg)</label>
+            <input
+              type="text"
+              id="weight2"
+              class="form-control bg-light"
+              readonly
+            />
+          </div>
+          <div class="mb-3">
+            <label for="netto" class="form-label">Netto (kg)</label>
+            <input
+              type="text"
+              id="netto"
+              class="form-control bg-light"
+              readonly
+            />
+          </div>
+          <div class="mb-4">
+            <label for="timestamp" class="form-label">Waktu Penimbangan</label>
+            <input
+              type="text"
+              id="timestamp"
+              class="form-control bg-light"
+              readonly
+            />
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">
+            💾 Simpan Perubahan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../../template/injectsidebar.js"></script>
+    <script src="./edit.js"></script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANPR App - Settings</title>
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+  </head>
+  <body>
+    <div id="sidebar-container"></div>
+    <div
+      class="container d-flex justify-content-center align-items-center py-5"
+    >
+      <div class="card-wrapper-settings">
+        <div class="title">Pengaturan</div>
+        <div class="subtitle">Konfigurasi Kamera dan Serial Port</div>
+
+        <form class="text-start" action="" id="settings-form">
+          <!-- Kamera 1 -->
+          <div class="mb-3">
+            <label for="camera1" class="form-label">Kamera 1</label>
+            <select class="form-select" id="camera1">
+              <option selected disabled>Pilih Kamera 1</option>
+            </select>
+            <img
+              id="previewCam1"
+              class="mt-2 border rounded w-100 py-2"
+              style="height: 300px; object-fit: contain"
+              alt="Preview Kamera 1"
+            />
+          </div>
+
+          <!-- Kamera 2 -->
+          <div class="mb-3">
+            <label for="camera1" class="form-label">Kamera 2</label>
+            <select class="form-select" id="camera2">
+              <option selected disabled>Pilih Kamera 2</option>
+            </select>
+            <img
+              id="previewCam2"
+              class="mt-2 border rounded w-100 py-2"
+              style="height: 300px; object-fit: contain"
+              alt="Preview Kamera 2"
+            />
+          </div>
+
+          <!-- Port Timbangan -->
+          <div class="mb-3">
+            <label for="portTimbangan" class="form-label">Port Timbangan</label>
+            <select class="form-select" id="portTimbangan">
+              <option selected disabled>Pilih Port Timbangan</option>
+              <option value="COM3">COM3</option>
+              <option value="COM4">COM4</option>
+            </select>
+          </div>
+
+          <div
+            id="test-port-timbangan-result"
+            class="text-center mb-4 text-muted"
+          ></div>
+
+          <!-- Port Jembatan -->
+          <div class="mb-4">
+            <label for="portGate" class="form-label">Port Gate</label>
+            <select class="form-select" id="portGate">
+              <option selected disabled>Pilih Port Gate</option>
+              <option value="COM3">COM3</option>
+              <option value="COM4">COM4</option>
+            </select>
+          </div>
+
+          <div id="test-port-gate-result" class="text-center text-muted"></div>
+          <button
+            type="submit"
+            class="btn btn-gradient btn-detect btn-lg w-100 shadow-sm"
+          >
+            Simpan Pengaturan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Universal -->
+    <div
+      class="modal fade"
+      id="customModal"
+      tabindex="-1"
+      aria-labelledby="customModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="customModalLabel">Modal</h5>
+          </div>
+          <div class="modal-body" id="customModalMessage">
+            Pesan dari sistem
+          </div>
+          <div class="modal-footer">
+            <button
+              id="customModalOkBtn"
+              type="button"
+              class="btn"
+              data-bs-dismiss="modal"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script src="../../../public/styles/bootstrap.bundle.min.js"></script>
+    <script src="./index.js"></script>
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      }
+    </script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body>
+</html>

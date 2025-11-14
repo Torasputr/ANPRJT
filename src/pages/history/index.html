@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Riwayat Penimbangan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../../public/styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../../public/styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="../../../public/styles/dataTables.bootstrap5.min.css"
+    />
+    <style>
+      .table th,
+      .table td {
+        vertical-align: middle;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sidebar-container"></div>
+
+    <div class="container mt-4">
+      <h3 class="fw-bold text-center mb-4">Riwayat Penimbangan</h3>
+
+      <table
+        id="historyTable"
+        class="table table-bordered table-striped table-sm"
+      >
+        <thead class="table-light">
+          <tr>
+            <th>No</th>
+            <th>Plat</th>
+            <th>Perusahaan</th>
+            <th>Barang</th>
+            <th>Supir</th>
+            <th>Status</th>
+            <th>Berat 1</th>
+            <th>Waktu 1</th>
+            <th>Berat 2</th>
+            <th>Waktu 2</th>
+            <th>Netto</th>
+            <th>Admin</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody></tbody>
+      </table>
+
+      <div class="d-flex justify-content-end mt-3">
+        <button id="exportCSV" class="btn btn-success btn-sm me-2">
+          📥 Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Script -->
+    <script src="../../../public/styles/jquery.min.js"></script>
+    <script src="../../../public/styles/dataTables.min.js"></script>
+    <script src="../../../public/styles/dataTables.bootstrap5.min.js"></script>
+    <script src="../../../public/styles/xlsx.full.min.js"></script>
+    <script src="./index.js"></script>
+    <script src="../../template/injectsidebar.js"></script>
+  </body>
+</html>

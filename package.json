@@ -1,0 +1,50 @@
+{
+  "name": "app-anpr",
+  "version": "1.0.0",
+  "description": "Automatic Number Plate Recognition App",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.anpr.app",
+    "productName": "ANPR App",
+    "directories": {
+      "buildResources": "public",
+      "output": "build"
+    },
+    "files": [
+      "src/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "./backend/dist/backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": "zip"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "axios": "^1.9.0",
+    "bootstrap": "^5.3.5",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "choices.js": "^11.1.0",
+    "datatables.net": "^2.3.0",
+    "datatables.net-bs5": "^2.3.0",
+    "jquery": "^3.7.1",
+    "node-fetch": "^3.3.2",
+    "puppeteer": "^24.10.0",
+    "xlsx": "^0.18.5"
+  }
+}
